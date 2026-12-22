@@ -14,7 +14,7 @@ namespace CurrencyConverter
 
         private void frmRates_Load(object sender, EventArgs e)
         {
-            // تحديد أقل وأعلى تاريخ متوفر في ملفات JSON
+            // تحديد أقل وأعلى تاريخ متوفر
             dtpDate.MinDate = new DateTime(2026, 12, 1);
             dtpDate.MaxDate = new DateTime(2026, 12, 5);
 
@@ -27,19 +27,13 @@ namespace CurrencyConverter
             dgvRates.Columns.Add("colCode", "الرمز");
             dgvRates.Columns.Add("colCurrency", "العملة");
             dgvRates.Columns.Add("colRate", "لكل دولار");
+
+            // تحميل البيانات تلقائياً عند فتح الصفحة
+            LoadRatesData();
         }
 
-        private void dgvRates_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void lblRatesTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnImportJson_Click(object sender, EventArgs e)
+        // دالة تحميل أسعار العملات
+        private void LoadRatesData()
         {
             try
             {
@@ -53,7 +47,7 @@ namespace CurrencyConverter
                 JsonDataService service = new JsonDataService();
                 ExchangeRate data = service.LoadRates(fileName);
 
-                // مسح البيانات القديمة من الجدول
+                // مسح البيانات القديمة
                 dgvRates.Rows.Clear();
 
                 // إضافة العملات إلى الجدول
@@ -74,8 +68,16 @@ namespace CurrencyConverter
             }
             catch (Exception ex)
             {
-                MessageBox.Show("حدث خطأ أثناء استيراد البيانات: " + ex.Message);
+                MessageBox.Show(
+                    "حدث خطأ أثناء تحميل البيانات: " + ex.Message
+                );
             }
+        }
+
+        // زر استيراد JSON
+        private void btnImportJson_Click(object sender, EventArgs e)
+        {
+            LoadRatesData();
         }
 
         // دالة تحويل رمز العملة إلى اسم عربي
@@ -96,6 +98,16 @@ namespace CurrencyConverter
                 case "TRY": return "ليرة تركية";
                 default: return "غير معروف";
             }
+        }
+
+        private void dgvRates_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void lblRatesTitle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

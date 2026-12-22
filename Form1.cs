@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,38 +13,42 @@ namespace CurrencyConverter
 {
     public partial class frmLogin : Form
     {
-        //Constructor  ينفز عند انشاء كائن من الكلاس
+        // Constructor: يتم تنفيذه عند إنشاء كائن من الكلاس
         public frmLogin()
         {
-            //فهي مسؤولة عن تجهيز عناصر الواجهة التي صممناها، مثل الـ Labels والـ TextBoxes والزر
             InitializeComponent();
+
+            // إخفاء أحرف كلمة المرور أثناء الكتابة
+            txtPassword.UseSystemPasswordChar = true;
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            //تخزين اسم المستخدم وكلمة السر 
+            // تخزين اسم المستخدم وكلمة المرور
             string username = txtUsername.Text;
             string password = txtPassword.Text;
-            //شرط التحقق 
-            if (username == "admin" && password == "1234")
+
+            // التحقق من بيانات تسجيل الدخول
+            if (username == "Admin" && password == "123")
             {
                 MessageBox.Show("تم تسجيل الدخول بنجاح");
-                //انشاء كائن من الشاشة الرئيسية والشو للاضهار وفتحها وعرضها لليوزر والهايد ل اخفاء شاشة تسجيل الدخول
+
+                // فتح الشاشة الرئيسية وإخفاء شاشة تسجيل الدخول
                 frmMain main = new frmMain();
                 main.Show();
                 this.Hide();
             }
-            //اازا كلمة السر او اسم المستخدم خطا بظهر خطا 
             else
             {
+                // إظهار رسالة عند إدخال بيانات خاطئة
                 lblMessage.Text = "اسم المستخدم أو كلمة المرور غير صحيحة";
                 lblMessage.ForeColor = Color.Red;
             }
         }
+
         private void lblUsername_Click(object sender, EventArgs e)
         {
 
         }
-
     }
 }
